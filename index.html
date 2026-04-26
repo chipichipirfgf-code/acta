@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f3d2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>OBSS Ingeniería — Acta de Entrega</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --v: #1a5c46; --vd: #0f3d2e; --vm: #2a7a5c; --vc: #e4f5ee; --vl: #b6e2d0;
+  --a: #0d2b45; --am: #1a4a6e; --ac: #e6f0fb;
+  --w: #fff; --g: #f3f5f8; --gm: #dde1e9; --gt: #6b7587; --tx: #111827;
+  --ro: #ef4444; --ok: #10b981; --am2: #f59e0b;
+  --sh: 0 1px 10px rgba(0,0,0,.07); --sh2: 0 4px 24px rgba(0,0,0,.12);
+  --r: 14px; --rs: 9px; --rl: 20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--g);color:var(--tx);display:flex;flex-direction:column}
+
+/* ═══ HEADER ═══ */
+.hdr{background:linear-gradient(135deg,var(--a) 0%,var(--vd) 60%,var(--vm) 100%);flex-shrink:0;position:relative;z-index:50}
+.hdr::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;position:relative;z-index:1}
+.hdr-logo{display:flex;align-items:center;gap:10px}
+.logo-ic{width:40px;height:40px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff;backdrop-filter:blur(8px)}
+.logo-tx .brand{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;letter-spacing:-0.5px}
+.logo-tx .sub{font-size:9.5px;color:rgba(255,255,255,.55);letter-spacing:2px;text-transform:uppercase;margin-top:-2px}
+.hdr-acts{display:flex;gap:8px;position:relative;z-index:1}
+.ic-btn{width:40px;height:40px;border-radius:var(--rs);border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;backdrop-filter:blur(6px)}
+.ic-btn:active{transform:scale(.93);background:rgba(255,255,255,.2)}
+
+/* ── Stepper ── */
+.stp-wrap{padding:8px 16px 0;overflow-x:auto;scrollbar-width:none;position:relative;z-index:1}
+.stp-wrap::-webkit-scrollbar{display:none}
+.stp{display:flex;align-items:flex-start;min-width:max-content;padding-bottom:2px}
+.stp-item{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;position:relative;min-width:60px}
+.stp-item:not(:last-child)::after{content:'';position:absolute;top:13px;left:calc(50% + 14px);width:calc(100% - 28px);height:2px;background:rgba(255,255,255,.18)}
+.stp-item.done:not(:last-child)::after{background:var(--vm)}
+.stp-circle{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:rgba(255,255,255,.55);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all .3s;position:relative;z-index:1}
+.stp-item.active .stp-circle{border-color:#fff;background:#fff;color:var(--vd);box-shadow:0 0 0 4px rgba(255,255,255,.2)}
+.stp-item.done .stp-circle{border-color:var(--vm);background:var(--vm);color:#fff}
+.stp-lbl{font-size:8.5px;color:rgba(255,255,255,.45);text-align:center;max-width:54px;font-weight:600;line-height:1.2;letter-spacing:.2px}
+.stp-item.active .stp-lbl{color:#fff}
+.stp-item.done .stp-lbl{color:rgba(255,255,255,.7)}
+
+/* ── Progress bar ── */
+.prog-wrap{padding:8px 16px 12px;position:relative;z-index:1}
+.prog-row{display:flex;justify-content:space-between;font-size:10.5px;color:rgba(255,255,255,.65);margin-bottom:5px}
+.prog-row span:last-child{font-weight:700;color:#4ade80}
+.prog-track{height:5px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--vm),#34d399);border-radius:3px;transition:width .5s ease}
+
+/* ═══ SCROLLABLE MAIN ═══ */
+.app-body{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.main{padding:16px;max-width:660px;margin:0 auto;padding-bottom:90px}
+
+/* ═══ SECTION CARDS ═══ */
+.sc{background:var(--w);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:16px;overflow:hidden;display:none;animation:su .28s cubic-bezier(.34,1.56,.64,1)}
+.sc.active{display:block}
+@keyframes su{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.sc-hdr{background:linear-gradient(135deg,var(--v),var(--vm));padding:14px 18px;display:flex;align-items:center;gap:12px}
+.sc-num{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Syne',sans-serif}
+.sc-title{color:#fff;font-size:15px;font-weight:700;font-family:'Syne',sans-serif;letter-spacing:.2px}
+.sc-subtitle{color:rgba(255,255,255,.7);font-size:11px;margin-top:1px}
+.sc-body{padding:20px 18px}
+
+/* ── Fields ── */
+.fg{margin-bottom:15px}
+.fl{display:block;font-size:11px;font-weight:700;color:var(--gt);margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px;display:flex;align-items:center;gap:5px}
+.fl .req{color:var(--ro);font-size:13px}
+.fi,.fsel,.fta{width:100%;height:48px;border:1.5px solid var(--gm);border-radius:var(--rs);padding:0 14px;font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--tx);background:var(--w);transition:border-color .2s,box-shadow .2s;outline:none;-webkit-appearance:none;appearance:none}
+.fta{height:90px;padding:12px 14px;resize:none;line-height:1.5}
+.fi:focus,.fsel:focus,.fta:focus{border-color:var(--v);box-shadow:0 0 0 3px rgba(26,92,70,.1)}
+.fi.err{border-color:var(--ro);box-shadow:0 0 0 3px rgba(239,68,68,.1)}
+.fi.auto{background:linear-gradient(135deg,var(--vc),#f0fff8);border-color:var(--vl);color:var(--vd);font-weight:600}
+.fi.auto::placeholder{color:var(--vm)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+
+/* ── Input with icon ── */
+.fi-wrap{position:relative}
+.fi-wrap .fi{padding-left:42px}
+.fi-wrap .fi-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gt);font-size:15px;pointer-events:none}
+
+/* ── Autocomplete dropdown ── */
+.ac-list{position:absolute;top:100%;left:0;right:0;background:var(--w);border:1.5px solid var(--v);border-top:none;border-radius:0 0 var(--rs) var(--rs);z-index:200;max-height:180px;overflow-y:auto;box-shadow:var(--sh2);display:none}
+.ac-item{padding:12px 14px;font-size:14px;cursor:pointer;border-bottom:1px solid var(--g);display:flex;align-items:center;gap:10px;transition:background .15s}
+.ac-item:hover{background:var(--vc)}
+.ac-item:last-child{border-bottom:none}
+.ac-item .ac-name{font-weight:600;color:var(--tx)}
+.ac-item .ac-sub{font-size:11px;color:var(--gt);margin-top:1px}
+.ac-item .ac-badge{margin-left:auto;font-size:10px;background:var(--vc);color:var(--v);padding:2px 7px;border-radius:20px;font-weight:700;white-space:nowrap}
+
+/* ── Service type ── */
+.svc-opts{display:flex;gap:10px}
+.svc-btn{flex:1;padding:14px 10px;border:2px solid var(--gm);border-radius:var(--rs);background:var(--w);cursor:pointer;text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:6px}
+.svc-btn i{font-size:22px;color:var(--gt);transition:color .2s}
+.svc-btn span{font-size:13px;font-weight:700;color:var(--gt);transition:color .2s}
+.svc-btn.sel{border-color:var(--v);background:var(--vc)}
+.svc-btn.sel i,.svc-btn.sel span{color:var(--v)}
+.svc-btn:active{transform:scale(.97)}
+
+/* ── GPS ── */
+.btn-gps{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--v),var(--vm));color:#fff;border:none;padding:14px 20px;border-radius:var(--rs);font-size:15px;font-weight:700;cursor:pointer;width:100%;justify-content:center;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;box-shadow:0 3px 12px rgba(26,92,70,.3)}
+.btn-gps:active{transform:scale(.97);box-shadow:none}
+.gps-info{background:linear-gradient(135deg,var(--vc),#f0fff8);border:1px solid var(--vl);border-radius:var(--rs);padding:12px 14px;margin-top:10px;display:none;font-size:13px;color:var(--vd);font-weight:600}
+.map-box{height:190px;background:linear-gradient(135deg,var(--vc) 0%,var(--ac) 100%);border-radius:var(--rs);border:1.5px dashed var(--gm);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:all .2s;margin-top:12px;position:relative;overflow:hidden}
+.map-box i{font-size:36px;color:var(--v)}
+.map-box span{font-size:13px;color:var(--gt);font-weight:600}
+.map-active{border-style:solid;border-color:var(--vl);background:linear-gradient(135deg,var(--vc),#e0f8f0)}
+
+/* ── Equipos ── */
+.eq-tbl-wrap{overflow-x:auto;border-radius:var(--rs);border:1px solid var(--gm)}
+.eq-tbl{width:100%;min-width:380px;border-collapse:collapse}
+.eq-tbl thead th{background:var(--a);color:#fff;font-size:10.5px;font-weight:700;padding:10px 8px;text-align:left;letter-spacing:.5px;text-transform:uppercase}
+.eq-tbl thead th:first-child{border-radius:8px 0 0 0}
+.eq-tbl thead th:last-child{border-radius:0 8px 0 0}
+.eq-row td{border-bottom:1px solid var(--g);padding:5px 4px}
+.eq-row:last-child td{border-bottom:none}
+.eq-row input{width:100%;border:1.5px solid var(--gm);border-radius:6px;padding:8px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;background:var(--w);color:var(--tx);transition:border-color .2s}
+.eq-row input:focus{border-color:var(--v);box-shadow:0 0 0 2px rgba(26,92,70,.08)}
+.btn-scan{width:36px;height:36px;border:none;background:linear-gradient(135deg,var(--v),var(--vm));color:#fff;border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s;box-shadow:0 2px 6px rgba(26,92,70,.25);flex-shrink:0}
+.btn-scan:active{transform:scale(.92)}
+.btn-del{width:32px;height:32px;border:none;background:#fee2e2;color:var(--ro);border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .2s}
+.btn-del:active{transform:scale(.92)}
+.ser-cell{display:flex;gap:4px;align-items:center}
+.btn-add-row{width:100%;padding:13px;border:2px dashed var(--vl);border-radius:var(--rs);background:var(--w);color:var(--v);font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif}
+.btn-add-row:active{background:var(--vc);transform:scale(.98)}
+
+/* ── Materiales ── */
+.mat-row{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--g)}
+.mat-row:last-child{border-bottom:none}
+.mat-nm{font-size:14px;font-weight:600;color:var(--tx)}
+.mat-un{font-size:11px;color:var(--gt);margin-top:2px}
+.mat-in{height:42px;border:1.5px solid var(--gm);border-radius:var(--rs);padding:0 10px;font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;text-align:center;outline:none;background:var(--w);color:var(--tx);width:100%}
+.mat-in:focus{border-color:var(--v);box-shadow:0 0 0 2px rgba(26,92,70,.08)}
+
+/* ── Pruebas ── */
+.pr-item{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--g);gap:12px}
+.pr-item:last-child{border-bottom:none}
+.pr-tx{font-size:13.5px;line-height:1.4;flex:1;font-weight:500}
+.pr-opts{display:flex;gap:8px;flex-shrink:0}
+.opt{padding:8px 15px;border-radius:var(--rs);border:1.5px solid var(--gm);font-size:12px;font-weight:700;cursor:pointer;background:var(--w);transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:.3px}
+.opt.si.sel{background:var(--vc);border-color:var(--v);color:var(--v)}
+.opt.no.sel{background:#fee2e2;border-color:var(--ro);color:var(--ro)}
+.opt:active{transform:scale(.94)}
+
+/* ── Fotos ── */
+.foto-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.foto-slot{border:2px dashed var(--gm);border-radius:var(--rs);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--g),#fff);min-height:110px}
+.foto-slot:active{transform:scale(.96);border-color:var(--v)}
+.foto-slot i{font-size:26px;color:var(--vm)}
+.foto-lbl{font-size:10px;font-weight:700;color:var(--gt);text-align:center;line-height:1.3;padding:0 6px;letter-spacing:.3px}
+.foto-slot img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.foto-slot.has-photo {
+    cursor: zoom-in; /* Cambia el cursor para indicar que se puede ampliar */
+}
+.foto-del{z-index: 10;position:absolute;top:6px;right:6px;width:28px;height:28px;background:rgba(220,38,38,.9);border:none;border-radius:50%;color:#fff;font-size:12px;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.foto-slot.has-img .foto-del{display:flex}
+.foto-slot.has-img{border-style:solid;border-color:var(--vl)}
+.foto-ok-badge{position:absolute;bottom:6px;left:6px;background:rgba(16,185,129,.9);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;display:none}
+.foto-slot.has-img .foto-ok-badge{display:block}
+input[type="file"]{display:none}
+
+/* ── Firmas ── */
+.firma-blk{background:var(--g);border-radius:var(--rs);padding:16px;margin-bottom:14px;border:1px solid var(--gm)}
+.firma-ttl{font-size:12px;font-weight:700;color:var(--a);text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.firma-cvs-wrap{background:var(--w);border:1.5px solid var(--gm);border-radius:var(--rs);overflow:hidden;position:relative;margin:8px 0}
+canvas.fcanvas{width:100%;height:130px;cursor:crosshair;display:block;touch-action:none}
+.firma-ph{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:12px;color:var(--gm);pointer-events:none;text-align:center;font-weight:600}
+.btn-clr{background:none;border:1px solid var(--gm);border-radius:6px;padding:7px 14px;font-size:12px;color:var(--gt);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;transition:all .2s}
+.btn-clr:hover{background:var(--g);border-color:var(--gt)}
+
+/* ── Nav buttons ── */
+.nav-btns{display:flex;gap:12px;margin-top:22px;padding-bottom:10px}
+.bn{flex:1;height:52px;border-radius:var(--rs);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif}
+.bn-prev{background:var(--w);border:1.5px solid var(--gm);color:var(--gt)}
+.bn-prev:active{background:var(--g);transform:scale(.97)}
+.bn-next{background:linear-gradient(135deg,var(--v),var(--vm));border:none;color:#fff;box-shadow:0 4px 14px rgba(26,92,70,.32)}
+.bn-next:active{transform:scale(.97);box-shadow:none}
+.bn-full{width:100%;flex:none}
+
+/* ═══ BOTTOM NAV ═══ */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:var(--w);border-top:1px solid var(--gm);display:flex;padding:6px 0;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:100;box-shadow:0 -4px 20px rgba(0,0,0,.07)}
+.bni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 4px;cursor:pointer;border:none;background:none;font-family:'Plus Jakarta Sans',sans-serif;transition:all .15s}
+.bni i{font-size:19px;color:var(--gt);transition:color .2s}
+.bni span{font-size:9.5px;color:var(--gt);font-weight:600;transition:color .2s}
+.bni.active i,.bni.active span{color:var(--v)}
+.bni.cntr{position:relative;top:-16px}
+.cntr-circ{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--v),var(--vm));color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 18px rgba(26,92,70,.45);transition:all .2s}
+.bni.cntr:active .cntr-circ{transform:scale(.91)}
+.bni.cntr span{margin-top:8px}
+
+/* ═══ MODAL ═══ */
+.modal-ov{position:fixed;inset:0;background:rgba(7,17,30,.65);z-index:900;display:flex;align-items:flex-end;backdrop-filter:blur(6px);animation:fdin .2s ease}
+@keyframes fdin{from{opacity:0}to{opacity:1}}
+.modal-ov.hidden{display:none}
+.modal-sh{background:var(--w);border-radius:24px 24px 0 0;width:100%;max-height:92vh;overflow-y:auto;animation:sldup .3s cubic-bezier(.34,1.2,.64,1);padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+@keyframes sldup{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-hndl{width:38px;height:4px;background:var(--gm);border-radius:2px;margin:12px auto 0}
+.modal-hdr{padding:16px 20px 14px;text-align:center;border-bottom:1px solid var(--g)}
+.modal-hdr h2{font-size:18px;font-weight:800;color:var(--a);font-family:'Syne',sans-serif}
+.modal-hdr p{font-size:13px;color:var(--gt);margin-top:4px}
+.modal-bdy{padding:20px}
+.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.help-card{background:var(--g);border-radius:var(--rs);padding:16px 12px;text-align:center;border:1px solid var(--gm);cursor:pointer;transition:all .2s}
+.help-card:active{background:var(--vc);border-color:var(--vl);transform:scale(.97)}
+.help-card i{font-size:26px;color:var(--v);margin-bottom:8px;display:block}
+.hc-n{font-size:9.5px;font-weight:800;color:var(--vm);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px}
+.hc-t{font-size:13px;font-weight:700;color:var(--tx)}
+.hc-d{font-size:11px;color:var(--gt);margin-top:3px;line-height:1.4}
+.btn-start{width:100%;height:52px;background:linear-gradient(135deg,var(--v),var(--vm));color:#fff;border:none;border-radius:var(--rs);font-size:16px;font-weight:800;cursor:pointer;margin-top:18px;font-family:'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 18px rgba(26,92,70,.35);letter-spacing:.3px}
+.btn-start:active{transform:scale(.98)}
+
+/* ═══ SCANNER ═══ */
+.scan-ov{position:fixed;inset:0;background:#000;z-index:950;display:none;flex-direction:column}
+.scan-ov.open{display:flex}
+.scan-hdr{background:rgba(0,0,0,.75);padding:48px 18px 14px;display:flex;align-items:center;gap:14px;flex-shrink:0;backdrop-filter:blur(4px)}
+.scan-hdr h3{color:#fff;font-size:17px;font-weight:700;font-family:'Syne',sans-serif}
+.scan-video-wrap{position:relative;flex:1;overflow:hidden}
+#scan-video{width:100%;height:100%;object-fit:cover}
+.scan-frame{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:230px;height:230px}
+.scan-corner{position:absolute;width:28px;height:28px}
+.sc-tl{top:0;left:0;border-top:3px solid var(--vm);border-left:3px solid var(--vm);border-radius:4px 0 0 0}
+.sc-tr{top:0;right:0;border-top:3px solid var(--vm);border-right:3px solid var(--vm);border-radius:0 4px 0 0}
+.sc-bl{bottom:0;left:0;border-bottom:3px solid var(--vm);border-left:3px solid var(--vm);border-radius:0 0 0 4px}
+.sc-br{bottom:0;right:0;border-bottom:3px solid var(--vm);border-right:3px solid var(--vm);border-radius:0 0 4px 0}
+.scan-line{position:absolute;top:0;left:4px;right:4px;height:2px;background:linear-gradient(90deg,transparent,var(--vm),transparent);animation:scanline 2s linear infinite}
+@keyframes scanline{from{top:0}to{top:100%}}
+.scan-hint{position:absolute;bottom:100px;left:0;right:0;text-align:center;color:rgba(255,255,255,.8);font-size:13px;font-weight:600;padding:0 20px}
+.scan-result{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.8);padding:16px 20px;display:none}
+.scan-result.show{display:block}
+.scan-result-tx{color:#fff;font-size:15px;font-weight:700;text-align:center}
+.scan-result-sub{color:rgba(255,255,255,.6);font-size:12px;text-align:center;margin-top:4px}
+.btn-scan-close{position:absolute;bottom:20px;right:20px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:24px;color:#fff;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;backdrop-filter:blur(4px)}
+
+/* ═══ CONFIRM ═══ */
+.conf-card{background:linear-gradient(135deg,var(--vd),var(--am));border-radius:var(--r);padding:26px 20px;text-align:center;color:#fff;margin-bottom:14px;position:relative;overflow:hidden}
+.conf-card::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:rgba(255,255,255,.06);border-radius:50%}
+.conf-card::after{content:'';position:absolute;bottom:-20px;left:-20px;width:90px;height:90px;background:rgba(255,255,255,.04);border-radius:50%}
+.conf-ico{font-size:48px;margin-bottom:10px;position:relative;z-index:1}
+.conf-card h2{font-size:21px;font-weight:800;font-family:'Syne',sans-serif;position:relative;z-index:1}
+.conf-card p{font-size:13px;opacity:.8;margin-top:6px;position:relative;z-index:1}
+.conf-meta{margin-top:14px;background:rgba(255,255,255,.12);border-radius:10px;padding:12px 16px;position:relative;z-index:1}
+.conf-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px}
+.conf-row:last-child{margin-bottom:0}
+.conf-row .lbl{opacity:.7}
+.conf-row .val{font-weight:700}
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.act-btn{height:50px;border-radius:var(--rs);font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;border:none;letter-spacing:.2px}
+.act-btn:active{transform:scale(.96)}
+.ab-pdf{background:var(--a);color:#fff;box-shadow:0 3px 12px rgba(13,43,69,.3)}
+.ab-email{background:var(--v);color:#fff;box-shadow:0 3px 12px rgba(26,92,70,.3)}
+.ab-qr{background:#fff;color:var(--v);border:1.5px solid var(--vl)}
+.ab-new{background:#fff;color:var(--a);border:1.5px solid var(--gm)}
+.qr-panel{background:var(--w);border-radius:var(--rs);padding:20px;text-align:center;border:1.5px solid var(--gm);margin-top:14px;display:none}
+#qr-cv{margin:0 auto;display:block;border-radius:6px}
+.qr-id-tx{font-size:12px;color:var(--gt);margin-top:8px;font-family:monospace;font-weight:600}
+
+/* ═══ ACTAS VIEW ═══ */
+.view-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.view-hdr h2{font-size:20px;font-weight:800;font-family:'Syne',sans-serif;color:var(--a)}
+.search-wrap{position:relative;margin-bottom:14px}
+.search-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gt);font-size:14px}
+.search-wrap input{width:100%;height:46px;border:1.5px solid var(--gm);border-radius:var(--rs);padding:0 14px 0 40px;font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;background:var(--w);outline:none;color:var(--tx)}
+.search-wrap input:focus{border-color:var(--v)}
+.filter-tabs{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.filter-tabs::-webkit-scrollbar{display:none}
+.ftab{padding:7px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;border:1.5px solid var(--gm);background:var(--w);color:var(--gt);transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif}
+.ftab.active{background:var(--v);border-color:var(--v);color:#fff}
+.acta-card{background:var(--w);border-radius:var(--rs);padding:14px 16px;margin-bottom:10px;box-shadow:var(--sh);display:flex;align-items:flex-start;gap:12px;cursor:pointer;transition:all .2s;border:1px solid transparent;border-left:3px solid var(--v)}
+.acta-card:active{transform:scale(.99);border-color:var(--vl)}
+.ac-ico{width:44px;height:44px;border-radius:10px;background:var(--vc);color:var(--v);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ac-inf{flex:1;min-width:0}
+.ac-cli{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-meta{font-size:11.5px;color:var(--gt);margin-top:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ac-meta span{display:flex;align-items:center;gap:4px}
+.ac-id{font-size:10px;color:var(--v);font-family:monospace;font-weight:700;margin-top:4px}
+.ac-badge{font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.badge-inst{background:var(--vc);color:var(--v)}
+.badge-mant{background:var(--ac);color:var(--am)}
+.ac-acts{display:flex;gap:6px;margin-top:10px}
+.ac-act{padding:6px 12px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;border:none;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif}
+.ac-act.pdf{background:var(--a);color:#fff}
+.ac-act.edit{background:var(--vc);color:var(--v)}
+.ac-act.del{background:#fee2e2;color:var(--ro)}
+.ac-act:active{transform:scale(.95)}
+
+/* ═══ DETAIL MODAL ═══ */
+.det-modal{position:fixed;inset:0;background:rgba(7,17,30,.65);z-index:910;display:none;backdrop-filter:blur(6px)}
+.det-modal.open{display:block}
+.det-sheet{position:absolute;bottom:0;left:0;right:0;background:var(--w);border-radius:24px 24px 0 0;max-height:90vh;overflow-y:auto;padding:0 0 calc(20px + env(safe-area-inset-bottom,0px));animation:sldup .3s ease}
+.det-hdr{background:linear-gradient(135deg,var(--v),var(--am));padding:20px 18px 16px;display:flex;align-items:center;justify-content:space-between}
+.det-hdr h3{color:#fff;font-size:16px;font-weight:800;font-family:'Syne',sans-serif}
+.det-body{padding:16px 18px}
+.det-section{margin-bottom:16px}
+.det-section-title{font-size:11px;font-weight:700;color:var(--gt);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--g)}
+.det-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--g);font-size:13px}
+.det-row:last-child{border-bottom:none}
+.det-row .dt-lbl{color:var(--gt);font-weight:500}
+.det-row .dt-val{font-weight:700;color:var(--tx);text-align:right;max-width:60%}
+
+/* ── Toast ── */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--tx);color:#fff;padding:12px 20px;border-radius:50px;font-size:13.5px;font-weight:600;white-space:nowrap;z-index:9999;opacity:0;transition:all .3s;pointer-events:none;display:flex;align-items:center;gap:8px;box-shadow:var(--sh2)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{background:var(--ok)}
+.toast.err{background:var(--ro)}
+.toast.inf{background:var(--am)}
+
+/* ── Empty ── */
+.empty{text-align:center;padding:50px 20px;color:var(--gt)}
+.empty i{font-size:48px;display:block;margin-bottom:12px;color:var(--gm)}
+.empty h3{font-size:17px;font-weight:700;margin-bottom:6px;color:var(--tx)}
+.empty p{font-size:13px}
+
+/* ── View containers ── */
+.vc{display:none}
+.vc.active{display:block}
+
+/* ── Info badge ── */
+.info-box{background:var(--ac);border-radius:var(--rs);padding:11px 14px;display:flex;gap:10px;align-items:flex-start;margin-top:12px;border:1px solid #c3d9f0}
+.info-box i{color:var(--am);font-size:15px;margin-top:1px;flex-shrink:0}
+.info-box p{font-size:12.5px;color:var(--am);line-height:1.5;font-weight:500}
+
+/* ── Stats bar ── */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat-card{background:var(--w);border-radius:var(--rs);padding:14px 12px;text-align:center;box-shadow:var(--sh);border-left:3px solid var(--v)}
+.stat-n{font-size:24px;font-weight:800;color:var(--v);font-family:'Syne',sans-serif}
+.stat-l{font-size:10px;color:var(--gt);font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+
+/* ── PDF preview styles ── */
+.pdf-preview-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--a),var(--am));color:#fff;border:none;border-radius:var(--rs);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Plus Jakarta Sans',sans-serif;box-shadow:0 4px 16px rgba(13,43,69,.3);transition:all .2s}
+.pdf-preview-btn:active{transform:scale(.97)}
+
+/* ── Loading spinner ── */
+.spin{display:inline-block;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+
+<style>
+/* ═══ Mejoras solicitadas: medio híbrido, mantenimiento, escáner, correo AJAX ═══ */
+.medio-group{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk-card{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 12px;border:2px solid var(--gm);border-radius:var(--rs);background:var(--w);cursor:pointer;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;user-select:none}
+.chk-card input{position:absolute;opacity:0;pointer-events:none}
+.chk-card i{font-size:18px;color:var(--gt);transition:color .2s}
+.chk-card span{font-size:13px;font-weight:800;color:var(--gt);transition:color .2s}
+.chk-card small{display:block;font-size:10px;color:var(--gt);font-weight:600;margin-top:2px}
+.chk-card.sel{border-color:var(--v);background:linear-gradient(135deg,var(--vc),#f7fffb);box-shadow:0 0 0 3px rgba(26,92,70,.08)}
+.chk-card.sel i,.chk-card.sel span{color:var(--v)}
+.mant-panel{display:none;background:linear-gradient(135deg,#f8fbff,#f2f8f5);border:1.5px solid var(--vl);border-radius:var(--r);padding:14px;margin:8px 0 16px;animation:su .25s ease}
+.mant-panel.show{display:block}
+.mant-type{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.mant-card{border:2px solid var(--gm);border-radius:var(--rs);background:#fff;padding:13px 10px;text-align:center;cursor:pointer;transition:all .2s}
+.mant-card i{font-size:21px;color:var(--gt);margin-bottom:6px;display:block}
+.mant-card span{font-size:13px;font-weight:800;color:var(--gt)}
+.mant-card.sel{border-color:var(--v);background:var(--vc)}
+.mant-card.sel i,.mant-card.sel span{color:var(--v)}
+.tpl-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tpl-chip{border:1.5px solid var(--gm);background:#fff;border-radius:999px;padding:8px 11px;font-size:12px;font-weight:700;color:var(--gt);cursor:pointer;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif}
+.tpl-chip.sel{background:var(--v);border-color:var(--v);color:#fff;box-shadow:0 3px 10px rgba(26,92,70,.22)}
+.scan-tools{position:absolute;left:14px;right:14px;bottom:18px;display:grid;gap:9px;z-index:6}
+.scan-tool-row{display:flex;gap:8px;align-items:center}
+.scan-select,.scan-manual{height:42px;border:1px solid rgba(255,255,255,.32);background:rgba(0,0,0,.55);color:#fff;border-radius:10px;padding:0 12px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;min-width:0;backdrop-filter:blur(6px)}
+.scan-select{flex:1}.scan-manual{flex:1}
+.scan-mini-btn{height:42px;border:1px solid rgba(255,255,255,.32);background:rgba(26,92,70,.88);color:#fff;border-radius:10px;padding:0 12px;font-size:12px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.scan-mini-btn.secondary{background:rgba(255,255,255,.16)}
+.scan-note{font-size:11px;color:rgba(255,255,255,.82);text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.scan-hint{bottom:146px!important}.btn-scan-close{bottom:96px!important}
+.email-state{margin-top:10px;background:var(--ac);border:1px solid #c3d9f0;border-radius:var(--rs);padding:10px 12px;font-size:12px;color:var(--am);display:none;font-weight:600;line-height:1.4}
+.pdf-note{font-size:9.5px;color:#6b7587;margin-top:5px;line-height:1.35}
+@media(max-width:440px){.medio-group,.mant-type{grid-template-columns:1fr}.scan-tool-row{flex-wrap:wrap}.scan-select,.scan-manual{flex-basis:100%}.scan-hint{bottom:190px!important}.btn-scan-close{bottom:140px!important}}
+
+.foto-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+  }
+  .btn-group-foto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .btn-foto {
+    padding: 8px 4px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid var(--gm);
+  }
+  .btn-foto.cam { background: var(--v); color: white; border: none; }
+  .btn-foto.gal { background: var(--w); color: var(--v); border: 1.5px solid var(--v); }
+  .btn-foto:active { transform: scale(0.95); }
+
+</style>
+
+
+<style>
+/* ═══ Corrección Registro Fotográfico: vista ampliada y test de velocidad ═══ */
+.foto-container-wide{grid-column:1 / -1}
+.foto-slot-wide{aspect-ratio:2.5;min-height:130px}
+.foto-slot.has-img,.foto-slot.has-photo{cursor:zoom-in;border-style:solid;border-color:var(--vl)}
+.foto-slot.has-img::after{content:'Tocar para ampliar';position:absolute;left:8px;top:8px;background:rgba(13,43,69,.72);color:#fff;font-size:9px;font-weight:800;padding:3px 8px;border-radius:999px;z-index:3;letter-spacing:.2px}
+.foto-slot.has-img .foto-del{display:flex;z-index:12;pointer-events:auto}
+.foto-del{z-index:12!important;pointer-events:auto!important}
+.foto-slot img{z-index:1;pointer-events:none}
+.foto-ok-badge{z-index:4}
+.foto-modal-view{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column;padding:18px;backdrop-filter:blur(4px)}
+.foto-modal-view.open{display:flex}
+.foto-modal-view img{max-width:96vw;max-height:82vh;border-radius:12px;box-shadow:0 8px 40px rgba(0,0,0,.45);object-fit:contain;background:#111}
+.foto-modal-view .foto-modal-close{margin-top:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer}
+@media(max-width:440px){.foto-slot-wide{aspect-ratio:1.55;min-height:118px}.foto-grid{grid-template-columns:1fr 1fr}.btn-foto{font-size:10px}}
+</style>
+
+</head>
+<body>
+
+<!-- ══════════════════ HEADER ══════════════════ -->
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="hdr-logo">
+      <div class="logo-ic"><i class="fa-solid fa-wifi"></i></div>
+      <div class="logo-tx">
+        <div class="brand">OBSS</div>
+        <div class="sub">Ingeniería</div>
+      </div>
+    </div>
+    <div class="hdr-acts">
+      <button class="ic-btn" onclick="showHelp()"><i class="fa-solid fa-circle-question"></i></button>
+      <button class="ic-btn" onclick="switchView('actas')"><i class="fa-solid fa-folder-open"></i></button>
+    </div>
+  </div>
+  <div class="stp-wrap" id="stp-wrap">
+    <div class="stp" id="stp">
+      <div class="stp-item active" onclick="tryGoStep(1)" data-s="1"><div class="stp-circle">1</div><div class="stp-lbl">Datos</div></div>
+      <div class="stp-item" onclick="tryGoStep(2)" data-s="2"><div class="stp-circle">2</div><div class="stp-lbl">Ubicación</div></div>
+      <div class="stp-item" onclick="tryGoStep(3)" data-s="3"><div class="stp-circle">3</div><div class="stp-lbl">Equipos</div></div>
+      <div class="stp-item" onclick="tryGoStep(4)" data-s="4"><div class="stp-circle">4</div><div class="stp-lbl">Materiales</div></div>
+      <div class="stp-item" onclick="tryGoStep(5)" data-s="5"><div class="stp-circle">5</div><div class="stp-lbl">Pruebas</div></div>
+      <div class="stp-item" onclick="tryGoStep(6)" data-s="6"><div class="stp-circle">6</div><div class="stp-lbl">Fotos</div></div>
+      <div class="stp-item" onclick="tryGoStep(7)" data-s="7"><div class="stp-circle">7</div><div class="stp-lbl">Firmas</div></div>
+      <div class="stp-item" onclick="tryGoStep(8)" data-s="8"><div class="stp-circle"><i class="fa-solid fa-check" style="font-size:9px"></i></div><div class="stp-lbl">Envío</div></div>
+    </div>
+  </div>
+  <div class="prog-wrap" id="prog-wrap">
+    <div class="prog-row"><span id="prog-lbl">Paso 1 de 8 — Datos Generales</span><span id="prog-pct">12%</span></div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:12%"></div></div>
+  </div>
+</header>
+
+<!-- ══════════════════ BODY ══════════════════ -->
+<div class="app-body" id="app-body">
+<main class="main">
+
+<!-- ═══ VISTA FORMULARIO ═══ -->
+<div class="vc active" id="vw-form">
+
+  <!-- PASO 1: DATOS GENERALES -->
+  <div class="sc active" id="step-1">
+    <div class="sc-hdr">
+      <div class="sc-num">1</div>
+      <div><div class="sc-title">Datos Generales</div><div class="sc-subtitle">Información básica del servicio</div></div>
+    </div>
+    <div class="sc-body">
+
+      <div class="frow">
+        <div class="fg">
+          <label class="fl"><i class="fa-solid fa-city" style="color:var(--v)"></i> Ciudad <span class="req">*</span></label>
+          <input type="text" class="fi" id="ciudad" placeholder="Ibagué" oninput="autoSave()">
+        </div>
+        <div class="fg">
+          <label class="fl"><i class="fa-solid fa-calendar" style="color:var(--v)"></i> Fecha <span class="req">*</span></label>
+          <input type="date" class="fi" id="fecha" oninput="autoSave()">
+        </div>
+      </div>
+
+      <!-- Cliente con autocomplete -->
+      <div class="fg" style="position:relative">
+        <label class="fl"><i class="fa-solid fa-user" style="color:var(--v)"></i> Cliente <span class="req">*</span></label>
+        <div class="fi-wrap">
+          <i class="fa-solid fa-magnifying-glass fi-ico"></i>
+          <input type="text" class="fi" id="cliente" placeholder="Buscar o escribir cliente..." style="padding-left:42px" oninput="clienteInput(this.value)" onblur="setTimeout(()=>closeAC(),200)" autocomplete="off">
+        </div>
+        <div class="ac-list" id="ac-clientes"></div>
+      </div>
+
+      <!-- Teléfono y Correo (nuevos campos) -->
+      <div class="frow">
+        <div class="fg">
+          <label class="fl"><i class="fa-solid fa-phone" style="color:var(--v)"></i> Teléfono <span class="req">*</span></label>
+          <div class="fi-wrap">
+            <i class="fa-solid fa-phone fi-ico"></i>
+            <input type="tel" class="fi" id="telefono" placeholder="317 676 6096" style="padding-left:42px" oninput="autoSave()">
+          </div>
+        </div>
+        <div class="fg">
+          <label class="fl"><i class="fa-solid fa-envelope" style="color:var(--v)"></i> Correo <span class="req">*</span></label>
+          <div class="fi-wrap">
+            <i class="fa-solid fa-envelope fi-ico"></i>
+            <input type="email" class="fi" id="correo" placeholder="cliente@email.com" style="padding-left:42px" oninput="autoSave()">
+          </div>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label class="fl"><i class="fa-solid fa-location-dot" style="color:var(--v)"></i> Dirección <span class="req">*</span></label>
+        <input type="text" class="fi" id="direccion" placeholder="Calle, carrera, barrio..." oninput="autoSave()">
+      </div>
+
+      <div class="frow">
+        <div class="fg">
+          <label class="fl"><i class="fa-solid fa-road" style="color:var(--v)"></i> Medio de acceso</label>
+          <input type="text" class="fi" id="medio" placeholder="Fibra, radio..." oninput="autoSave()">
+        </div>
+        <div class="fg">
+          <label class="fl"><i class="fa-solid fa-box" style="color:var(--v)"></i> Producto</label>
+          <input type="text" class="fi" id="producto" placeholder="Plan contratado" oninput="autoSave()">
+        </div>
+      </div>
+
+      <div class="fg">
+        <label class="fl"><i class="fa-solid fa-tag" style="color:var(--v)"></i> Tipo de Servicio <span class="req">*</span></label>
+        <div class="svc-opts">
+          <div class="svc-btn sel" id="svc-inst" onclick="selSvc('instalacion')">
+            <i class="fa-solid fa-screwdriver-wrench"></i><span>Instalación</span>
+          </div>
+          <div class="svc-btn" id="svc-mant" onclick="selSvc('mantenimiento')">
+            <i class="fa-solid fa-gear"></i><span>Mantenimiento</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="bn bn-next bn-full" onclick="nextStep()">
+          Continuar <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 2: UBICACIÓN -->
+  <div class="sc" id="step-2">
+    <div class="sc-hdr">
+      <div class="sc-num">2</div>
+      <div><div class="sc-title">Ubicación GPS</div><div class="sc-subtitle">Coordenadas de la instalación</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="fg">
+        <label class="fl"><i class="fa-solid fa-map-pin" style="color:var(--v)"></i> Dirección / Referencia</label>
+        <textarea class="fta" id="dir-ref" placeholder="Punto de referencia, descripción del lugar..."></textarea>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label class="fl"><i class="fa-solid fa-compass" style="color:var(--v)"></i> Latitud</label>
+          <input type="text" class="fi" id="lat" placeholder="4.4389..." readonly style="background:var(--g)">
+        </div>
+        <div class="fg">
+          <label class="fl"><i class="fa-solid fa-compass" style="color:var(--v)"></i> Longitud</label>
+          <input type="text" class="fi" id="lng" placeholder="-75.2322..." readonly style="background:var(--g)">
+        </div>
+      </div>
+      <button class="btn-gps" onclick="getGPS()">
+        <i class="fa-solid fa-location-crosshairs"></i> Obtener Ubicación GPS
+      </button>
+      <div class="gps-info" id="gps-info">
+        <i class="fa-solid fa-circle-check"></i> <span id="gps-tx">Ubicación obtenida</span>
+      </div>
+      <div class="map-box" id="map-box" onclick="getGPS()">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <span>Toca para capturar ubicación</span>
+      </div>
+      <div class="nav-btns">
+        <button class="bn bn-prev" onclick="prevStep()"><i class="fa-solid fa-arrow-left"></i> Atrás</button>
+        <button class="bn bn-next" onclick="nextStep()">Continuar <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 3: EQUIPOS -->
+  <div class="sc" id="step-3">
+    <div class="sc-hdr">
+      <div class="sc-num">3</div>
+      <div><div class="sc-title">Relación de Equipos</div><div class="sc-subtitle">Escanea el serial con la cámara</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="eq-tbl-wrap">
+        <table class="eq-tbl">
+          <thead><tr>
+            <th style="width:25%">Equipo</th>
+            <th style="width:22%">Marca</th>
+            <th style="width:20%">Modelo</th>
+            <th>Serial</th>
+            <th style="width:34px"></th>
+          </tr></thead>
+          <tbody id="eq-body"></tbody>
+        </table>
+      </div>
+      <button class="btn-add-row" onclick="addEqRow()">
+        <i class="fa-solid fa-plus"></i> Agregar Equipo
+      </button>
+      <div class="info-box">
+        <i class="fa-solid fa-barcode"></i>
+        <p>Presiona <strong style="color:var(--v)"><i class="fa-solid fa-barcode"></i></strong> en la columna Serial para activar el lector de código de barras/QR. El código leído se asigna automáticamente al campo <strong>Serial</strong>. En hosting debe abrirse por <strong>HTTPS</strong>; si la cámara falla, usa el ingreso manual del lector.</p>
+      </div>
+      <div class="nav-btns">
+        <button class="bn bn-prev" onclick="prevStep()"><i class="fa-solid fa-arrow-left"></i> Atrás</button>
+        <button class="bn bn-next" onclick="nextStep()">Continuar <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 4: MATERIALES -->
+  <div class="sc" id="step-4">
+    <div class="sc-hdr">
+      <div class="sc-num">4</div>
+      <div><div class="sc-title">Materiales Utilizados</div><div class="sc-subtitle">Registra cantidades usadas</div></div>
+    </div>
+    <div class="sc-body">
+      <div id="mat-list">
+        <div class="mat-row">
+          <div><div class="mat-nm"><i class="fa-solid fa-circle-dot" style="color:var(--v);font-size:12px;margin-right:6px"></i>Fibra Óptica</div><div class="mat-un">metros</div></div>
+          <input type="number" class="mat-in" id="m-fibra" placeholder="0" min="0">
+        </div>
+        <div class="mat-row">
+          <div><div class="mat-nm"><i class="fa-solid fa-circle-dot" style="color:var(--v);font-size:12px;margin-right:6px"></i>Cable UTP</div><div class="mat-un">metros</div></div>
+          <input type="number" class="mat-in" id="m-utp" placeholder="0" min="0">
+        </div>
+        <div class="mat-row">
+          <div><div class="mat-nm"><i class="fa-solid fa-circle-dot" style="color:var(--v);font-size:12px;margin-right:6px"></i>Conectores Mecánicos</div><div class="mat-un">unidades</div></div>
+          <input type="number" class="mat-in" id="m-conm" placeholder="0" min="0">
+        </div>
+        <div class="mat-row">
+          <div><div class="mat-nm"><i class="fa-solid fa-circle-dot" style="color:var(--v);font-size:12px;margin-right:6px"></i>Conectores RJ45</div><div class="mat-un">unidades</div></div>
+          <input type="number" class="mat-in" id="m-rj45" placeholder="0" min="0">
+        </div>
+        <div class="mat-row">
+          <div style="display:flex;align-items:center;gap:8px">
+            <i class="fa-solid fa-plus-circle" style="color:var(--vm);font-size:14px;flex-shrink:0"></i>
+            <input type="text" class="fi" id="m-otro-nm" placeholder="Otro material..." style="height:38px;font-size:13px">
+          </div>
+          <input type="number" class="mat-in" id="m-otro" placeholder="0" min="0">
+        </div>
+      </div>
+      <div class="fg" style="margin-top:16px">
+        <label class="fl"><i class="fa-solid fa-note-sticky" style="color:var(--v)"></i> Observaciones de materiales</label>
+        <textarea class="fta" id="obs-mat" placeholder="Observaciones sobre los materiales usados..."></textarea>
+      </div>
+      <div class="nav-btns">
+        <button class="bn bn-prev" onclick="prevStep()"><i class="fa-solid fa-arrow-left"></i> Atrás</button>
+        <button class="bn bn-next" onclick="nextStep()">Continuar <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 5: PRUEBAS -->
+  <div class="sc" id="step-5">
+    <div class="sc-hdr">
+      <div class="sc-num">5</div>
+      <div><div class="sc-title">Pruebas del Servicio</div><div class="sc-subtitle">Verificación técnica</div></div>
+    </div>
+    <div class="sc-body">
+      <div id="pruebas">
+        <div class="pr-item">
+          <div class="pr-tx">Ping y Tracert en NAT</div>
+          <div class="pr-opts">
+            <button class="opt si" onclick="selPr(this,'si')">SÍ</button>
+            <button class="opt no" onclick="selPr(this,'no')">NO</button>
+          </div>
+        </div>
+        <div class="pr-item">
+          <div class="pr-tx">Ping y Speed Test en página internacional</div>
+          <div class="pr-opts">
+            <button class="opt si" onclick="selPr(this,'si')">SÍ</button>
+            <button class="opt no" onclick="selPr(this,'no')">NO</button>
+          </div>
+        </div>
+        <div class="pr-item">
+          <div class="pr-tx">El cliente reconoce los equipos y ubicación del servicio</div>
+          <div class="pr-opts">
+            <button class="opt si" onclick="selPr(this,'si')">SÍ</button>
+            <button class="opt no" onclick="selPr(this,'no')">NO</button>
+          </div>
+        </div>
+        <div class="pr-item">
+          <div class="pr-tx">Los equipos quedan conectados a la red de OBSS Ingeniería</div>
+          <div class="pr-opts">
+            <button class="opt si" onclick="selPr(this,'si')">SÍ</button>
+            <button class="opt no" onclick="selPr(this,'no')">NO</button>
+          </div>
+        </div>
+      </div>
+      <div class="fg" style="margin-top:16px">
+        <label class="fl"><i class="fa-solid fa-file-lines" style="color:var(--v)"></i> Observaciones generales</label>
+        <textarea class="fta" id="obs-gen" placeholder="Observaciones importantes sobre el servicio..."></textarea>
+      </div>
+      <div class="nav-btns">
+        <button class="bn bn-prev" onclick="prevStep()"><i class="fa-solid fa-arrow-left"></i> Atrás</button>
+        <button class="bn bn-next" onclick="nextStep()">Continuar <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 6: FOTOS -->
+<div class="sc" id="step-6">
+  <div class="sc-hdr">
+    <div class="sc-num">6</div>
+    <div>
+      <div class="sc-title">Registro Fotográfico</div>
+      <div class="sc-subtitle">Captura evidencia de la instalación</div>
+    </div>
+  </div>
+  <div class="sc-body">
+    <p style="font-size:13px;color:var(--gt);margin-bottom:14px">
+      <i class="fa-solid fa-circle-info" style="color:var(--vm)"></i> Selecciona cámara o galería. Cuando la foto esté cargada, tócala para verla en grande; usa la X solo para eliminarla.
+    </p>
+
+    <div class="foto-grid">
+      <div class="foto-container">
+        <div class="foto-slot" id="fs-fachada" role="button" tabindex="0" aria-label="Ver foto de fachada">
+          <i class="fa-solid fa-building"></i>
+          <div class="foto-lbl">FACHADA</div>
+          <div class="foto-ok-badge"><i class="fa-solid fa-check"></i> OK</div>
+          <button type="button" class="foto-del" onclick="delFoto(event,'fachada')" aria-label="Eliminar foto de fachada"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="btn-group-foto">
+          <label class="btn-foto cam" for="f-fachada-cam"><i class="fa-solid fa-camera"></i> Cámara</label>
+          <label class="btn-foto gal" for="f-fachada-gal"><i class="fa-solid fa-images"></i> Galería</label>
+        </div>
+        <input type="file" id="f-fachada-cam" accept="image/*" capture="environment" onchange="prevFoto(this,'fs-fachada','fachada')">
+        <input type="file" id="f-fachada-gal" accept="image/*" onchange="prevFoto(this,'fs-fachada','fachada')">
+      </div>
+
+      <div class="foto-container">
+        <div class="foto-slot" id="fs-inst" role="button" tabindex="0" aria-label="Ver foto de instalación y equipos">
+          <i class="fa-solid fa-network-wired"></i>
+          <div class="foto-lbl">INSTALACIÓN / EQUIPOS</div>
+          <div class="foto-ok-badge"><i class="fa-solid fa-check"></i> OK</div>
+          <button type="button" class="foto-del" onclick="delFoto(event,'inst')" aria-label="Eliminar foto de instalación"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="btn-group-foto">
+          <label class="btn-foto cam" for="f-inst-cam"><i class="fa-solid fa-camera"></i> Cámara</label>
+          <label class="btn-foto gal" for="f-inst-gal"><i class="fa-solid fa-images"></i> Galería</label>
+        </div>
+        <input type="file" id="f-inst-cam" accept="image/*" capture="environment" onchange="prevFoto(this,'fs-inst','inst')">
+        <input type="file" id="f-inst-gal" accept="image/*" onchange="prevFoto(this,'fs-inst','inst')">
+      </div>
+
+      <div class="foto-container">
+        <div class="foto-slot" id="fs-serial" role="button" tabindex="0" aria-label="Ver foto de serial de equipos">
+          <i class="fa-solid fa-barcode"></i>
+          <div class="foto-lbl">SERIAL EQUIPOS</div>
+          <div class="foto-ok-badge"><i class="fa-solid fa-check"></i> OK</div>
+          <button type="button" class="foto-del" onclick="delFoto(event,'serial')" aria-label="Eliminar foto de serial"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="btn-group-foto">
+          <label class="btn-foto cam" for="f-serial-cam"><i class="fa-solid fa-camera"></i> Cámara</label>
+          <label class="btn-foto gal" for="f-serial-gal"><i class="fa-solid fa-images"></i> Galería</label>
+        </div>
+        <input type="file" id="f-serial-cam" accept="image/*" capture="environment" onchange="prevFoto(this,'fs-serial','serial')">
+        <input type="file" id="f-serial-gal" accept="image/*" onchange="prevFoto(this,'fs-serial','serial')">
+      </div>
+
+      <div class="foto-container">
+        <div class="foto-slot" id="fs-senal" role="button" tabindex="0" aria-label="Ver foto de nivel de señal">
+          <i class="fa-solid fa-signal"></i>
+          <div class="foto-lbl">NIVEL DE SEÑAL</div>
+          <div class="foto-ok-badge"><i class="fa-solid fa-check"></i> OK</div>
+          <button type="button" class="foto-del" onclick="delFoto(event,'senal')" aria-label="Eliminar foto de señal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="btn-group-foto">
+          <label class="btn-foto cam" for="f-senal-cam"><i class="fa-solid fa-camera"></i> Cámara</label>
+          <label class="btn-foto gal" for="f-senal-gal"><i class="fa-solid fa-images"></i> Galería</label>
+        </div>
+        <input type="file" id="f-senal-cam" accept="image/*" capture="environment" onchange="prevFoto(this,'fs-senal','senal')">
+        <input type="file" id="f-senal-gal" accept="image/*" onchange="prevFoto(this,'fs-senal','senal')">
+      </div>
+
+      <div class="foto-container foto-container-wide">
+        <div class="foto-slot foto-slot-wide" id="fs-speed" role="button" tabindex="0" aria-label="Ver foto de test de velocidad de red">
+          <i class="fa-solid fa-gauge-high"></i>
+          <div class="foto-lbl">TEST DE VELOCIDAD DE RED</div>
+          <div class="foto-ok-badge"><i class="fa-solid fa-check"></i> OK</div>
+          <button type="button" class="foto-del" onclick="delFoto(event,'speed')" aria-label="Eliminar foto de test de velocidad"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="btn-group-foto">
+          <label class="btn-foto cam" for="f-speed-cam"><i class="fa-solid fa-camera"></i> Cámara</label>
+          <label class="btn-foto gal" for="f-speed-gal"><i class="fa-solid fa-images"></i> Galería</label>
+        </div>
+        <input type="file" id="f-speed-cam" accept="image/*" capture="environment" onchange="prevFoto(this,'fs-speed','speed')">
+        <input type="file" id="f-speed-gal" accept="image/*" onchange="prevFoto(this,'fs-speed','speed')">
+      </div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="bn bn-prev" onclick="prevStep()"><i class="fa-solid fa-arrow-left"></i> Atrás</button>
+      <button class="bn bn-next" onclick="nextStep()">Continuar <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+
+  <!-- PASO 7: FIRMAS -->
+  <div class="sc" id="step-7">
+    <div class="sc-hdr">
+      <div class="sc-num">7</div>
+      <div><div class="sc-title">Firmas Digitales</div><div class="sc-subtitle">Técnico y cliente</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="firma-blk">
+        <div class="firma-ttl"><i class="fa-solid fa-user-tie" style="color:var(--a)"></i> Técnico Instalador</div>
+        <div class="frow">
+          <div class="fg">
+            <label class="fl">Nombre completo</label>
+            <input type="text" class="fi auto" id="tec-nombre" placeholder="Nombre del técnico">
+          </div>
+          <div class="fg">
+            <label class="fl">Fecha</label>
+            <input type="date" class="fi auto" id="tec-fecha">
+          </div>
+        </div>
+        <label class="fl" style="margin-bottom:7px">Firma digital</label>
+        <div class="firma-cvs-wrap">
+          <canvas class="fcanvas" id="fc-tec" width="600" height="130"></canvas>
+          <div class="firma-ph" id="ph-tec">Firme aquí con el dedo</div>
+        </div>
+        <button class="btn-clr" onclick="clrFirma('fc-tec','ph-tec')"><i class="fa-solid fa-rotate-left"></i> Borrar firma</button>
+      </div>
+
+      <div class="firma-blk">
+        <div class="firma-ttl"><i class="fa-solid fa-user-check" style="color:var(--v)"></i> Recibe a Satisfacción (Cliente)</div>
+        <!-- Nombre del cliente viene auto-cargado del paso 1 -->
+        <div class="frow">
+          <div class="fg">
+            <label class="fl">Nombre <span style="font-size:10px;color:var(--vm);font-weight:600;margin-left:4px">(auto)</span></label>
+            <input type="text" class="fi auto" id="cli-firma-nombre" placeholder="Nombre del cliente" readonly>
+          </div>
+          <div class="fg">
+            <label class="fl">Teléfono <span style="font-size:10px;color:var(--vm);font-weight:600;margin-left:4px">(auto)</span></label>
+            <input type="text" class="fi auto" id="cli-firma-tel" placeholder="Teléfono" readonly>
+          </div>
+        </div>
+        <div class="fg">
+          <label class="fl">Correo <span style="font-size:10px;color:var(--vm);font-weight:600;margin-left:4px">(auto)</span></label>
+          <input type="email" class="fi auto" id="cli-firma-email" placeholder="Correo del cliente" readonly>
+        </div>
+        <label class="fl" style="margin-bottom:7px">Firma digital</label>
+        <div class="firma-cvs-wrap">
+          <canvas class="fcanvas" id="fc-cli" width="600" height="130"></canvas>
+          <div class="firma-ph" id="ph-cli">El cliente firma aquí</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+          <button class="btn-clr" onclick="clrFirma('fc-cli','ph-cli')"><i class="fa-solid fa-rotate-left"></i> Borrar firma</button>
+          <div class="fg" style="margin:0;flex:1;margin-left:12px">
+            <input type="date" class="fi" id="cli-fecha" style="height:40px;font-size:13px">
+          </div>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label class="fl"><i class="fa-solid fa-message" style="color:var(--v)"></i> Observaciones adicionales</label>
+        <textarea class="fta" id="obs-add" placeholder="Notas finales, compromisos..."></textarea>
+      </div>
+      <div class="nav-btns">
+        <button class="bn bn-prev" onclick="prevStep()"><i class="fa-solid fa-arrow-left"></i> Atrás</button>
+        <button class="bn bn-next" onclick="nextStep()">Finalizar y Guardar <i class="fa-solid fa-check"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 8: CONFIRMACIÓN -->
+  <div class="sc" id="step-8">
+    <div class="conf-card">
+      <div class="conf-ico"><i class="fa-solid fa-circle-check"></i></div>
+      <h2>¡Acta Registrada!</h2>
+      <p>El acta fue guardada en la base de datos local.</p>
+      <div class="conf-meta">
+        <div class="conf-row"><span class="lbl">N° Acta:</span><span class="val" id="c-id">#—</span></div>
+        <div class="conf-row"><span class="lbl">Cliente:</span><span class="val" id="c-cli">—</span></div>
+        <div class="conf-row"><span class="lbl">Teléfono:</span><span class="val" id="c-tel">—</span></div>
+        <div class="conf-row"><span class="lbl">Tipo:</span><span class="val" id="c-tipo">—</span></div>
+        <div class="conf-row"><span class="lbl">Ciudad:</span><span class="val" id="c-ciu">—</span></div>
+      </div>
+    </div>
+
+    <div class="act-grid">
+      <button class="act-btn ab-pdf" onclick="generatePDF()">
+        <i class="fa-solid fa-file-pdf"></i> Descargar PDF
+      </button>
+      <button class="act-btn ab-email" onclick="sendEmail()">
+        <i class="fa-solid fa-envelope"></i> Enviar Correo
+      </button>
+      <button class="act-btn ab-qr" onclick="toggleQR()">
+        <i class="fa-solid fa-qrcode"></i> Ver QR
+      </button>
+      <button class="act-btn ab-new" onclick="nuevaActa()">
+        <i class="fa-solid fa-file-circle-plus"></i> Nueva Acta
+      </button>
+    </div>
+
+    <div class="qr-panel" id="qr-panel">
+      <div style="font-size:13px;font-weight:700;color:var(--a);margin-bottom:12px"><i class="fa-solid fa-qrcode"></i> Código QR del Acta</div>
+      <canvas id="qr-cv" width="180" height="180"></canvas>
+      <div class="qr-id-tx" id="qr-id-tx"></div>
+      <p style="font-size:11px;color:var(--gt);margin-top:8px">Escanea para consultar el acta</p>
+    </div>
+
+    <div style="padding:0 0 10px">
+      <button class="bn bn-prev bn-full" onclick="prevStep()" style="margin-top:12px">
+        <i class="fa-solid fa-arrow-left"></i> Volver y editar
+      </button>
+    </div>
+  </div>
+
+</div><!-- /vw-form -->
+
+<!-- ═══ VISTA ACTAS ═══ -->
+<div class="vc" id="vw-actas">
+  <div class="view-hdr">
+    <h2><i class="fa-solid fa-folder-open" style="color:var(--v);font-size:18px;margin-right:8px"></i>Historial</h2>
+    <button class="bn bn-next" style="height:40px;padding:0 18px;font-size:13px;flex:none" onclick="nuevaActa()">
+      <i class="fa-solid fa-plus"></i> Nueva
+    </button>
+  </div>
+
+  <div class="stats-row" id="stats-row">
+    <div class="stat-card"><div class="stat-n" id="stat-total">0</div><div class="stat-l">Total actas</div></div>
+    <div class="stat-card" style="border-left-color:var(--vm)"><div class="stat-n" id="stat-inst" style="color:var(--vm)">0</div><div class="stat-l">Instalaciones</div></div>
+    <div class="stat-card" style="border-left-color:var(--am)"><div class="stat-n" id="stat-mant" style="color:var(--am)">0</div><div class="stat-l">Mantenimientos</div></div>
+  </div>
+
+  <div class="search-wrap">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" placeholder="Buscar cliente, correo, N° acta..." id="s-actas" oninput="filterActas(this.value)">
+  </div>
+
+  <div class="filter-tabs">
+    <div class="ftab active" onclick="setFilter('todos',this)">Todos</div>
+    <div class="ftab" onclick="setFilter('instalacion',this)">Instalaciones</div>
+    <div class="ftab" onclick="setFilter('mantenimiento',this)">Mantenimientos</div>
+    <div class="ftab" onclick="setFilter('hoy',this)">Hoy</div>
+  </div>
+
+  <div id="actas-container"></div>
+</div>
+
+</main>
+</div><!-- /app-body -->
+
+<!-- ══════════════════ BOTTOM NAV ══════════════════ -->
+<nav class="bnav">
+  <button class="bni active" id="bni-form" onclick="switchView('form')">
+    <i class="fa-solid fa-file-pen"></i><span>Formulario</span>
+  </button>
+  <button class="bni" id="bni-actas" onclick="switchView('actas')">
+    <i class="fa-solid fa-folder-open"></i><span>Historial</span>
+  </button>
+  <button class="bni cntr" onclick="nuevaActa()">
+    <div class="cntr-circ"><i class="fa-solid fa-plus"></i></div>
+    <span>Nueva</span>
+  </button>
+  <button class="bni" onclick="scanModal()">
+    <i class="fa-solid fa-barcode"></i><span>Escanear</span>
+  </button>
+  <button class="bni" onclick="showHelp()">
+    <i class="fa-solid fa-circle-question"></i><span>Ayuda</span>
+  </button>
+</nav>
+
+<!-- ══════════════════ MODAL AYUDA ══════════════════ -->
+<div class="modal-ov hidden" id="m-ayuda" onclick="handleModalClick(event,'m-ayuda')">
+  <div class="modal-sh">
+    <div class="modal-hndl"></div>
+    <div class="modal-hdr">
+      <h2><i class="fa-solid fa-wifi" style="color:var(--v)"></i> ¿Cómo funciona?</h2>
+      <p>Sigue el flujo paso a paso para crear tu acta</p>
+    </div>
+    <div class="modal-bdy">
+      <div class="help-grid">
+        <div class="help-card" onclick="closeModal('m-ayuda');goToStep(1)"><i class="fa-solid fa-file-circle-plus"></i><div class="hc-n">Paso 1</div><div class="hc-t">Crear Acta</div><div class="hc-d">Datos del cliente y tipo de servicio</div></div>
+        <div class="help-card" onclick="closeModal('m-ayuda');goToStep(3)"><i class="fa-solid fa-barcode"></i><div class="hc-n">Paso 3</div><div class="hc-t">Escanear</div><div class="hc-d">Lee seriales con cámara real</div></div>
+        <div class="help-card" onclick="closeModal('m-ayuda');goToStep(6)"><i class="fa-solid fa-camera"></i><div class="hc-n">Paso 6</div><div class="hc-t">Fotos</div><div class="hc-d">Registro fotográfico por categorías</div></div>
+        <div class="help-card" onclick="closeModal('m-ayuda');goToStep(2)"><i class="fa-solid fa-location-dot"></i><div class="hc-n">Paso 2</div><div class="hc-t">Ubicación GPS</div><div class="hc-d">Coordenadas automáticas</div></div>
+        <div class="help-card" onclick="closeModal('m-ayuda');goToStep(7)"><i class="fa-solid fa-signature"></i><div class="hc-n">Paso 7</div><div class="hc-t">Firmar</div><div class="hc-d">Firma digital táctil</div></div>
+        <div class="help-card" onclick="closeModal('m-ayuda');goToStep(8)"><i class="fa-solid fa-qrcode"></i><div class="hc-n">Paso 8</div><div class="hc-t">PDF + QR</div><div class="hc-d">Descarga y comparte el acta</div></div>
+      </div>
+      <button class="btn-start" onclick="closeModal('m-ayuda');nuevaActa()">
+        <i class="fa-solid fa-play"></i> Comenzar Acta Nueva
+      </button>
+      <div style="margin-top:14px;text-align:center;font-size:11.5px;color:var(--gt)">
+        <i class="fa-solid fa-envelope" style="color:var(--v)"></i> comercial@obss.com.co &nbsp;|&nbsp;
+        <i class="fa-solid fa-phone" style="color:var(--v)"></i> 317 676 6096 — 316 268 3637<br>
+        <span style="margin-top:4px;display:block">Manzana F Casa 23, Urbanización Entreríos, Ibagué - Tolima &nbsp;|&nbsp; NIT: 901297623-1</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ SCANNER ══════════════════ -->
+<div class="scan-ov" id="scan-ov">
+  <div class="scan-hdr">
+    <button class="ic-btn" onclick="closeScan()"><i class="fa-solid fa-arrow-left"></i></button>
+    <h3><i class="fa-solid fa-barcode" style="color:var(--vm);margin-right:8px"></i> Lector de Código</h3>
+  </div>
+  <div class="scan-video-wrap">
+    <video id="scan-video" autoplay playsinline muted></video>
+    <div class="scan-frame">
+      <div class="scan-corner sc-tl"></div>
+      <div class="scan-corner sc-tr"></div>
+      <div class="scan-corner sc-bl"></div>
+      <div class="scan-corner sc-br"></div>
+      <div class="scan-line"></div>
+    </div>
+    <div class="scan-hint">Apunta la cámara al código de barras o QR</div>
+    <div class="scan-result" id="scan-result">
+      <div class="scan-result-tx" id="scan-result-tx">—</div>
+      <div class="scan-result-sub">Código detectado — procesando...</div>
+    </div>
+    <button class="btn-scan-close" onclick="closeScan()"><i class="fa-solid fa-xmark"></i> Cancelar</button>
+  </div>
+</div>
+
+<!-- ══════════════════ DETAIL MODAL ══════════════════ -->
+<div class="det-modal" id="det-modal">
+  <div class="det-sheet">
+    <div class="det-hdr">
+      <h3 id="det-title">Detalle del Acta</h3>
+      <button class="ic-btn" onclick="closeModal('det-modal')" style="width:36px;height:36px;font-size:14px"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="det-body" id="det-body"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<div id="foto-modal" class="foto-modal-view" onclick="if(event.target === this || event.target.closest('.foto-modal-close')) closeFotoModal()">
+  <img id="foto-ampliada" alt="Foto ampliada">
+  <button type="button" class="foto-modal-close">Cerrar imagen</button>
+</div>
+
+<style>
+/* ═══ Pantalla de carga global ═══ */
+.loading-ov{position:fixed;inset:0;background:rgba(7,17,30,.72);z-index:10050;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;backdrop-filter:blur(5px);padding:22px;text-align:center}
+.loading-ov.show{display:flex}
+.loading-card{background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 10px 40px rgba(0,0,0,.28);max-width:340px;width:92%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.loading-card .spin-big{width:42px;height:42px;border:4px solid #dde1e9;border-top-color:#1a5c46;border-radius:50%;animation:spin .75s linear infinite}
+.loading-card .loading-title{font-size:15px;font-weight:800;color:#0d2b45;line-height:1.35}
+.loading-card .loading-sub{font-size:12px;color:#6b7587;line-height:1.45}
+</style>
+
+<div class="loading-ov" id="global-loading" aria-live="polite" aria-busy="true">
+  <div class="loading-card">
+    <div class="spin-big"></div>
+    <div class="loading-title" id="loading-title">Procesando...</div>
+    <div class="loading-sub" id="loading-sub">Por favor espera a que termine la operación.</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════ SCRIPTS ══════════════════ -->
+<script src="https://intranet.asotrauma.com.co/obss/js/script.js"></script>
+<!-- jsPDF para generación real de PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<!-- ZXing para lector de código de barras real -->
+<script src="https://unpkg.com/@zxing/library@0.19.1/umd/index.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.19.1/umd/index.min.js';"></script>
+
+</body>
+</html>
+
+
+
