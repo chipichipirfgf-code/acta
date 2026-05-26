@@ -424,6 +424,27 @@ canvas.fcanvas{width:100%;height:130px;cursor:crosshair;display:block;touch-acti
 @media(max-width:440px){.foto-slot-wide{aspect-ratio:1.55;min-height:118px}.foto-grid{grid-template-columns:1fr 1fr}.btn-foto{font-size:10px}}
 </style>
 
+
+<style id="obss-v4-styles">
+.photo-section{grid-column:1/-1;background:#f8fbff;border:1px solid #dde1e9;border-radius:16px;padding:14px;margin:12px 0 16px}
+.photo-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.photo-section-title strong{font-size:14px;color:var(--a);display:flex;align-items:center;gap:8px}
+.photo-section-title span{font-size:11px;color:var(--gt);font-weight:700}
+.photo-subgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.photo-group-title{grid-column:1/-1;font-size:12px;font-weight:800;color:var(--v);padding-top:8px;border-top:1px solid #dde1e9;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.photo-group-title:first-child{border-top:0;padding-top:0}
+.foto-desc{width:100%;min-height:38px;border:1px solid #dde1e9;border-radius:10px;padding:8px 10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;color:var(--a);resize:vertical;margin-top:7px;background:#fff}
+.btn-foto.multi{background:#eef6ff;color:var(--a);border:1.5px solid #b7cee8;width:auto;min-width:120px;height:30px;font-size:10px;padding:0 10px}
+.final-photo-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.final-photo-section{background:#f8fbff;border:1px solid #dde1e9;border-radius:14px;padding:12px;margin-top:12px}
+.final-photo-section h4{margin:0 0 10px;color:var(--a);font-size:13px;display:flex;gap:8px;align-items:center}
+.final-photo-card{background:#fff;border:1px solid #dde1e9;border-radius:14px;padding:8px;box-shadow:0 4px 14px rgba(13,43,69,.08)}
+.final-photo-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;cursor:zoom-in}
+.final-photo-title{font-size:11px;font-weight:800;color:var(--v);margin-top:7px}
+.final-photo-desc{font-size:10px;color:var(--gt);line-height:1.35;margin-top:4px}
+@media(max-width:720px){.photo-subgrid,.final-photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.photo-subgrid,.final-photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-section{padding:10px}}
+</style>
 </head>
 <body>
 
@@ -519,14 +540,19 @@ canvas.fcanvas{width:100%;height:130px;cursor:crosshair;display:block;touch-acti
         <input type="text" class="fi" id="direccion" placeholder="Calle, carrera, barrio..." oninput="autoSave()">
       </div>
 
+      <div class="fg">
+        <label class="fl"><i class="fa-solid fa-id-card" style="color:var(--v)"></i> NIT o CC <span class="req">*</span></label>
+        <input type="text" class="fi" id="nit-cc" placeholder="Solo números, sin puntos ni guiones" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'');autoSave()">
+      </div>
+
       <div class="frow">
         <div class="fg">
           <label class="fl"><i class="fa-solid fa-road" style="color:var(--v)"></i> Medio de acceso</label>
           <input type="text" class="fi" id="medio" placeholder="Fibra, radio..." oninput="autoSave()">
         </div>
         <div class="fg">
-          <label class="fl"><i class="fa-solid fa-box" style="color:var(--v)"></i> Producto</label>
-          <input type="text" class="fi" id="producto" placeholder="Plan contratado" oninput="autoSave()">
+          <label class="fl"><i class="fa-solid fa-gauge-high" style="color:var(--v)"></i> Megas</label>
+          <input type="text" class="fi" id="megas" placeholder="Ej: 100 Mbps" oninput="autoSave()">
         </div>
       </div>
 
@@ -664,45 +690,27 @@ canvas.fcanvas{width:100%;height:130px;cursor:crosshair;display:block;touch-acti
     </div>
   </div>
 
-  <!-- PASO 5: PRUEBAS -->
+  <!-- PASO 5: PRUEBAS POR EQUIPO (v6 dinámico) -->
   <div class="sc" id="step-5">
     <div class="sc-hdr">
       <div class="sc-num">5</div>
-      <div><div class="sc-title">Pruebas del Servicio</div><div class="sc-subtitle">Verificación técnica</div></div>
+      <div><div class="sc-title">Pruebas del Servicio</div><div class="sc-subtitle">2 pruebas técnicas por equipo</div></div>
     </div>
     <div class="sc-body">
-      <div id="pruebas">
-        <div class="pr-item">
-          <div class="pr-tx">Ping y Tracert en NAT</div>
-          <div class="pr-opts">
-            <button class="opt si" onclick="selPr(this,'si')">SÍ</button>
-            <button class="opt no" onclick="selPr(this,'no')">NO</button>
-          </div>
-        </div>
-        <div class="pr-item">
-          <div class="pr-tx">Ping y Speed Test en página internacional</div>
-          <div class="pr-opts">
-            <button class="opt si" onclick="selPr(this,'si')">SÍ</button>
-            <button class="opt no" onclick="selPr(this,'no')">NO</button>
-          </div>
-        </div>
-        <div class="pr-item">
-          <div class="pr-tx">El cliente reconoce los equipos y ubicación del servicio</div>
-          <div class="pr-opts">
-            <button class="opt si" onclick="selPr(this,'si')">SÍ</button>
-            <button class="opt no" onclick="selPr(this,'no')">NO</button>
-          </div>
-        </div>
-        <div class="pr-item">
-          <div class="pr-tx">Los equipos quedan conectados a la red de OBSS Ingeniería</div>
-          <div class="pr-opts">
-            <button class="opt si" onclick="selPr(this,'si')">SÍ</button>
-            <button class="opt no" onclick="selPr(this,'no')">NO</button>
-          </div>
+      <p style="font-size:12.5px;color:#6b7587;line-height:1.5;margin-bottom:14px;
+        background:#f6f9fc;border:1px solid #dde5ef;border-radius:14px;padding:12px">
+        <i class="fa-solid fa-circle-info" style="color:var(--v)"></i>
+        Para cada equipo registrado en el paso 3 debes registrar
+        <strong>2 pruebas técnicas</strong> con nombre, resultado y observaciones.
+      </p>
+      <div id="pruebas-equipo-wrap" style="display:flex;flex-direction:column;gap:0">
+        <div style="text-align:center;padding:20px;color:#9aabb9;font-size:13px">
+          <i class="fa-solid fa-spinner fa-spin" style="font-size:22px;display:block;margin-bottom:8px"></i>
+          Cargando equipos...
         </div>
       </div>
       <div class="fg" style="margin-top:16px">
-        <label class="fl"><i class="fa-solid fa-file-lines" style="color:var(--v)"></i> Observaciones generales</label>
+        <label class="fl"><i class="fa-solid fa-file-lines" style="color:var(--v)"></i> Observaciones generales del servicio</label>
         <textarea class="fta" id="obs-gen" placeholder="Observaciones importantes sobre el servicio..."></textarea>
       </div>
       <div class="nav-btns">
@@ -712,97 +720,102 @@ canvas.fcanvas{width:100%;height:130px;cursor:crosshair;display:block;touch-acti
     </div>
   </div>
 
-  <!-- PASO 6: FOTOS -->
+  <!-- PASO 6: REGISTRO FOTOGRÁFICO POR EQUIPO (v6 dinámico) -->
 <div class="sc" id="step-6">
   <div class="sc-hdr">
     <div class="sc-num">6</div>
     <div>
       <div class="sc-title">Registro Fotográfico</div>
-      <div class="sc-subtitle">Captura evidencia de la instalación</div>
+      <div class="sc-subtitle">Evidencia por equipo instalado</div>
     </div>
   </div>
   <div class="sc-body">
-    <p style="font-size:13px;color:var(--gt);margin-bottom:14px">
-      <i class="fa-solid fa-circle-info" style="color:var(--vm)"></i> Selecciona cámara o galería. Cuando la foto esté cargada, tócala para verla en grande; usa la X solo para eliminarla.
+    <p class="photo-v6-note" style="margin-bottom:14px">
+      <i class="fa-solid fa-circle-info" style="color:var(--v)"></i>
+      Para cada equipo instalado sube <strong>mínimo 1 foto de evidencia</strong>.
+      Puedes agregar todas las fotos que necesites. Se incluirán en el PDF organizadas por serial.
     </p>
+    <div class="photo-v6-shell">
 
-    <div class="foto-grid">
-      <div class="foto-container">
-        <div class="foto-slot" id="fs-fachada" role="button" tabindex="0" aria-label="Ver foto de fachada">
-          <i class="fa-solid fa-building"></i>
-          <div class="foto-lbl">FACHADA</div>
-          <div class="foto-ok-badge"><i class="fa-solid fa-check"></i> OK</div>
-          <button type="button" class="foto-del" onclick="delFoto(event,'fachada')" aria-label="Eliminar foto de fachada"><i class="fa-solid fa-xmark"></i></button>
+      <!-- Bloque dinámico de fotos por equipo (llenado por JS v6) -->
+      <div id="fotos-equipos-wrap">
+        <div style="text-align:center;padding:28px;color:#9aabb9;font-size:13px">
+          <i class="fa-solid fa-spinner fa-spin" style="font-size:24px;display:block;margin-bottom:10px"></i>
+          Cargando equipos del paso 3...
         </div>
-        <div class="btn-group-foto">
-          <label class="btn-foto cam" for="f-fachada-cam"><i class="fa-solid fa-camera"></i> Cámara</label>
-          <label class="btn-foto gal" for="f-fachada-gal"><i class="fa-solid fa-images"></i> Galería</label>
-        </div>
-        <input type="file" id="f-fachada-cam" accept="image/*" capture="environment" onchange="prevFoto(this,'fs-fachada','fachada')">
-        <input type="file" id="f-fachada-gal" accept="image/*" onchange="prevFoto(this,'fs-fachada','fachada')">
       </div>
 
-      <div class="foto-container">
-        <div class="foto-slot" id="fs-inst" role="button" tabindex="0" aria-label="Ver foto de instalación y equipos">
-          <i class="fa-solid fa-network-wired"></i>
-          <div class="foto-lbl">INSTALACIÓN / EQUIPOS</div>
-          <div class="foto-ok-badge"><i class="fa-solid fa-check"></i> OK</div>
-          <button type="button" class="foto-del" onclick="delFoto(event,'inst')" aria-label="Eliminar foto de instalación"><i class="fa-solid fa-xmark"></i></button>
+      <!-- Fotos generales opcionales (fachada, señal, speed — sistema v4 existente) -->
+      <div class="photo-v6-general" style="margin-top:8px">
+        <div class="photo-v6-general-title">
+          <div>
+            <strong><i class="fa-solid fa-camera-retro" style="color:var(--v);margin-right:7px"></i>Fotos generales (opcionales)</strong>
+            <span>Fachada, señal, velocidad — se incluyen en el acta pero no son obligatorias</span>
+          </div>
+          <div class="photo-v6-badge">OPCIONAL</div>
         </div>
-        <div class="btn-group-foto">
-          <label class="btn-foto cam" for="f-inst-cam"><i class="fa-solid fa-camera"></i> Cámara</label>
-          <label class="btn-foto gal" for="f-inst-gal"><i class="fa-solid fa-images"></i> Galería</label>
+        <!-- El sistema rebuildPhotoUI() del script v4 inyecta aquí las fotos generales -->
+        <div class="foto-grid" id="foto-grid-general">
+          <div class="foto-container">
+            <div class="foto-slot" id="fs-fachada">
+              <i class="fa-solid fa-building"></i>
+              <div class="foto-lbl">FACHADA</div>
+              <div class="foto-ok-badge"><i class="fa-solid fa-check"></i> OK</div>
+              <button type="button" class="foto-del" onclick="delFoto(event,'fachada')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="btn-group-foto">
+              <label class="btn-foto cam" for="f-fachada-cam"><i class="fa-solid fa-camera"></i> Cámara</label>
+              <label class="btn-foto gal" for="f-fachada-gal"><i class="fa-solid fa-images"></i> Galería</label>
+            </div>
+            <input type="file" id="f-fachada-cam" accept="image/*" capture="environment" onchange="prevFoto(this,'fs-fachada','fachada')">
+            <input type="file" id="f-fachada-gal" accept="image/*" onchange="prevFoto(this,'fs-fachada','fachada')">
+          </div>
+          <div class="foto-container">
+            <div class="foto-slot" id="fs-inst">
+              <i class="fa-solid fa-network-wired"></i>
+              <div class="foto-lbl">INSTALACIÓN / EQUIPOS</div>
+              <div class="foto-ok-badge"><i class="fa-solid fa-check"></i> OK</div>
+              <button type="button" class="foto-del" onclick="delFoto(event,'inst')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="btn-group-foto">
+              <label class="btn-foto cam" for="f-inst-cam"><i class="fa-solid fa-camera"></i> Cámara</label>
+              <label class="btn-foto gal" for="f-inst-gal"><i class="fa-solid fa-images"></i> Galería</label>
+            </div>
+            <input type="file" id="f-inst-cam" accept="image/*" capture="environment" onchange="prevFoto(this,'fs-inst','inst')">
+            <input type="file" id="f-inst-gal" accept="image/*" onchange="prevFoto(this,'fs-inst','inst')">
+          </div>
+          <div class="foto-container">
+            <div class="foto-slot" id="fs-senal">
+              <i class="fa-solid fa-signal"></i>
+              <div class="foto-lbl">NIVEL DE SEÑAL</div>
+              <div class="foto-ok-badge"><i class="fa-solid fa-check"></i> OK</div>
+              <button type="button" class="foto-del" onclick="delFoto(event,'senal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="btn-group-foto">
+              <label class="btn-foto cam" for="f-senal-cam"><i class="fa-solid fa-camera"></i> Cámara</label>
+              <label class="btn-foto gal" for="f-senal-gal"><i class="fa-solid fa-images"></i> Galería</label>
+            </div>
+            <input type="file" id="f-senal-cam" accept="image/*" capture="environment" onchange="prevFoto(this,'fs-senal','senal')">
+            <input type="file" id="f-senal-gal" accept="image/*" onchange="prevFoto(this,'fs-senal','senal')">
+          </div>
+          <div class="foto-container foto-container-wide">
+            <div class="foto-slot foto-slot-wide" id="fs-speed">
+              <i class="fa-solid fa-gauge-high"></i>
+              <div class="foto-lbl">TEST DE VELOCIDAD</div>
+              <div class="foto-ok-badge"><i class="fa-solid fa-check"></i> OK</div>
+              <button type="button" class="foto-del" onclick="delFoto(event,'speed')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="btn-group-foto">
+              <label class="btn-foto cam" for="f-speed-cam"><i class="fa-solid fa-camera"></i> Cámara</label>
+              <label class="btn-foto gal" for="f-speed-gal"><i class="fa-solid fa-images"></i> Galería</label>
+            </div>
+            <input type="file" id="f-speed-cam" accept="image/*" capture="environment" onchange="prevFoto(this,'fs-speed','speed')">
+            <input type="file" id="f-speed-gal" accept="image/*" onchange="prevFoto(this,'fs-speed','speed')">
+          </div>
         </div>
-        <input type="file" id="f-inst-cam" accept="image/*" capture="environment" onchange="prevFoto(this,'fs-inst','inst')">
-        <input type="file" id="f-inst-gal" accept="image/*" onchange="prevFoto(this,'fs-inst','inst')">
       </div>
 
-      <div class="foto-container">
-        <div class="foto-slot" id="fs-serial" role="button" tabindex="0" aria-label="Ver foto de serial de equipos">
-          <i class="fa-solid fa-barcode"></i>
-          <div class="foto-lbl">SERIAL EQUIPOS</div>
-          <div class="foto-ok-badge"><i class="fa-solid fa-check"></i> OK</div>
-          <button type="button" class="foto-del" onclick="delFoto(event,'serial')" aria-label="Eliminar foto de serial"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="btn-group-foto">
-          <label class="btn-foto cam" for="f-serial-cam"><i class="fa-solid fa-camera"></i> Cámara</label>
-          <label class="btn-foto gal" for="f-serial-gal"><i class="fa-solid fa-images"></i> Galería</label>
-        </div>
-        <input type="file" id="f-serial-cam" accept="image/*" capture="environment" onchange="prevFoto(this,'fs-serial','serial')">
-        <input type="file" id="f-serial-gal" accept="image/*" onchange="prevFoto(this,'fs-serial','serial')">
-      </div>
-
-      <div class="foto-container">
-        <div class="foto-slot" id="fs-senal" role="button" tabindex="0" aria-label="Ver foto de nivel de señal">
-          <i class="fa-solid fa-signal"></i>
-          <div class="foto-lbl">NIVEL DE SEÑAL</div>
-          <div class="foto-ok-badge"><i class="fa-solid fa-check"></i> OK</div>
-          <button type="button" class="foto-del" onclick="delFoto(event,'senal')" aria-label="Eliminar foto de señal"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="btn-group-foto">
-          <label class="btn-foto cam" for="f-senal-cam"><i class="fa-solid fa-camera"></i> Cámara</label>
-          <label class="btn-foto gal" for="f-senal-gal"><i class="fa-solid fa-images"></i> Galería</label>
-        </div>
-        <input type="file" id="f-senal-cam" accept="image/*" capture="environment" onchange="prevFoto(this,'fs-senal','senal')">
-        <input type="file" id="f-senal-gal" accept="image/*" onchange="prevFoto(this,'fs-senal','senal')">
-      </div>
-
-      <div class="foto-container foto-container-wide">
-        <div class="foto-slot foto-slot-wide" id="fs-speed" role="button" tabindex="0" aria-label="Ver foto de test de velocidad de red">
-          <i class="fa-solid fa-gauge-high"></i>
-          <div class="foto-lbl">TEST DE VELOCIDAD DE RED</div>
-          <div class="foto-ok-badge"><i class="fa-solid fa-check"></i> OK</div>
-          <button type="button" class="foto-del" onclick="delFoto(event,'speed')" aria-label="Eliminar foto de test de velocidad"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="btn-group-foto">
-          <label class="btn-foto cam" for="f-speed-cam"><i class="fa-solid fa-camera"></i> Cámara</label>
-          <label class="btn-foto gal" for="f-speed-gal"><i class="fa-solid fa-images"></i> Galería</label>
-        </div>
-        <input type="file" id="f-speed-cam" accept="image/*" capture="environment" onchange="prevFoto(this,'fs-speed','speed')">
-        <input type="file" id="f-speed-gal" accept="image/*" onchange="prevFoto(this,'fs-speed','speed')">
-      </div>
-    </div>
-
+    </div><!-- /photo-v6-shell -->
     <div class="nav-btns">
       <button class="bn bn-prev" onclick="prevStep()"><i class="fa-solid fa-arrow-left"></i> Atrás</button>
       <button class="bn bn-next" onclick="nextStep()">Continuar <i class="fa-solid fa-arrow-right"></i></button>
@@ -888,9 +901,13 @@ canvas.fcanvas{width:100%;height:130px;cursor:crosshair;display:block;touch-acti
       <div class="conf-meta">
         <div class="conf-row"><span class="lbl">N° Acta:</span><span class="val" id="c-id">#—</span></div>
         <div class="conf-row"><span class="lbl">Cliente:</span><span class="val" id="c-cli">—</span></div>
+        <div class="conf-row"><span class="lbl">NIT / CC:</span><span class="val" id="c-nit">—</span></div>
         <div class="conf-row"><span class="lbl">Teléfono:</span><span class="val" id="c-tel">—</span></div>
         <div class="conf-row"><span class="lbl">Tipo:</span><span class="val" id="c-tipo">—</span></div>
         <div class="conf-row"><span class="lbl">Ciudad:</span><span class="val" id="c-ciu">—</span></div>
+        <div class="conf-row"><span class="lbl">Equipos:</span><span class="val" id="c-equipos">—</span></div>
+        <div class="conf-row"><span class="lbl">Pruebas:</span><span class="val" id="c-pruebas">—</span></div>
+        <div class="conf-row"><span class="lbl">Fotos:</span><span class="val" id="c-fotos">—</span></div>
       </div>
     </div>
 
@@ -942,7 +959,7 @@ canvas.fcanvas{width:100%;height:130px;cursor:crosshair;display:block;touch-acti
 
   <div class="search-wrap">
     <i class="fa-solid fa-magnifying-glass"></i>
-    <input type="text" placeholder="Buscar cliente, correo, N° acta..." id="s-actas" oninput="filterActas(this.value)">
+    <input type="text" placeholder="Buscar cliente, NIT/CC, correo, N° acta..." id="s-actas" oninput="filterActas(this.value)">
   </div>
 
   <div class="filter-tabs">
@@ -1069,8 +1086,41 @@ canvas.fcanvas{width:100%;height:130px;cursor:crosshair;display:block;touch-acti
 </div>
 
 
+
+<style>
+/* OBSS v6 - Fotos dinamicas por equipo */
+.photo-v6-shell{display:flex;flex-direction:column;gap:16px}
+.photo-v6-note{font-size:12.5px;color:var(--gt);line-height:1.45;background:#f6f9fc;border:1px solid #dde5ef;border-radius:14px;padding:12px}
+.photo-v6-general,.photo-v6-equipo{background:#fff;border:1px solid #dde5ef;border-radius:18px;padding:14px;box-shadow:0 6px 18px rgba(13,43,69,.06)}
+.photo-v6-general-title,.photo-v6-equipo-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px;color:var(--a)}
+.photo-v6-general-title strong,.photo-v6-equipo-title strong{font-size:14px;font-weight:800;line-height:1.3}
+.photo-v6-general-title span,.photo-v6-equipo-title span{font-size:11px;color:var(--gt);display:block;margin-top:3px;line-height:1.35}
+.photo-v6-badge{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#e8f5ef;color:var(--v);border:1px solid #bfe5d2;border-radius:999px;padding:5px 8px;white-space:nowrap}
+.photo-v6-subtitle{font-size:12px;color:var(--gt);margin:0 0 10px;line-height:1.35}
+.photo-v6-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.photo-v6-grid.extra{grid-template-columns:repeat(3,minmax(0,1fr))}
+.photo-v6-container{min-width:0}
+.photo-v6-container .foto-slot{min-height:128px}
+.photo-v6-container .btn-group-foto{margin-top:7px}
+.photo-v6-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 12px;flex-wrap:wrap}
+.photo-v6-multi{display:inline-flex!important;width:auto!important;padding:9px 11px!important;border-radius:11px!important;font-size:12px!important}
+.photo-v6-required{font-size:11px;color:#9a5a00;background:#fff7e6;border:1px solid #ffe0a6;border-radius:10px;padding:7px 9px;line-height:1.35}
+.photo-v6-empty{border:1px dashed #c9d5e2;border-radius:16px;background:#f8fbfe;padding:18px;text-align:center;color:var(--gt);font-size:13px;line-height:1.45}
+.photo-v6-empty i{font-size:22px;color:var(--vm);display:block;margin-bottom:8px}
+.final-v6-summary{margin:14px 0 4px;background:#fff;border:1px solid #dde5ef;border-radius:18px;padding:14px;box-shadow:0 6px 18px rgba(13,43,69,.06)}
+.final-v6-summary h3{font-size:15px;color:var(--a);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.final-v6-nit{font-size:12px;font-weight:800;color:var(--v);background:#e8f5ef;border:1px solid #bfe5d2;border-radius:12px;padding:8px 10px;margin-bottom:12px}
+.final-v6-equipo{border-top:1px solid #edf1f6;padding-top:12px;margin-top:12px}
+.final-v6-equipo-title{font-size:13px;font-weight:800;color:var(--a);margin-bottom:8px}
+.final-v6-thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:3px}
+.final-v6-thumb{width:74px;min-width:74px;border:1px solid #dde5ef;border-radius:11px;background:#f8fbfe;overflow:hidden}
+.final-v6-thumb img{width:100%;height:55px;object-fit:cover;display:block;cursor:pointer}
+.final-v6-thumb span{display:block;font-size:9px;color:var(--gt);padding:4px;text-align:center;line-height:1.2;min-height:24px}
+@media(max-width:640px){.photo-v6-grid,.photo-v6-grid.extra{grid-template-columns:1fr}.photo-v6-general-title,.photo-v6-equipo-title{flex-direction:column}.photo-v6-badge{align-self:flex-start}}
+</style>
+
 <!-- ══════════════════ SCRIPTS ══════════════════ -->
-<script src="https://intranet.asotrauma.com.co/obss/js/script.js"></script>
+<script src="js/script.js?v=final-v4-save-db-20260520"></script>
 <!-- jsPDF para generación real de PDF -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <!-- ZXing para lector de código de barras real -->
@@ -1078,6 +1128,3 @@ canvas.fcanvas{width:100%;height:130px;cursor:crosshair;display:block;touch-acti
 
 </body>
 </html>
-
-
-
