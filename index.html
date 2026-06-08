@@ -565,6 +565,9 @@ canvas.fcanvas{width:100%;height:130px;cursor:crosshair;display:block;touch-acti
           <div class="svc-btn" id="svc-mant" onclick="selSvc('mantenimiento')">
             <i class="fa-solid fa-gear"></i><span>Mantenimiento</span>
           </div>
+          <div class="svc-btn" id="svc-des" onclick="selSvc('desinstalacion')">
+            <i class="fa-solid fa-box-open"></i><span>Desinstalación de equipos</span>
+          </div>
         </div>
       </div>
 
@@ -672,6 +675,14 @@ canvas.fcanvas{width:100%;height:130px;cursor:crosshair;display:block;touch-acti
           <input type="number" class="mat-in" id="m-rj45" placeholder="0" min="0">
         </div>
         <div class="mat-row">
+          <div><div class="mat-nm"><i class="fa-solid fa-circle-dot" style="color:var(--v);font-size:12px;margin-right:6px"></i>POE</div><div class="mat-un">unidades</div></div>
+          <input type="number" class="mat-in" id="m-poe" placeholder="0" min="0">
+        </div>
+        <div class="mat-row">
+          <div><div class="mat-nm"><i class="fa-solid fa-circle-dot" style="color:var(--v);font-size:12px;margin-right:6px"></i>Cargador</div><div class="mat-un">unidades</div></div>
+          <input type="number" class="mat-in" id="m-cargador" placeholder="0" min="0">
+        </div>
+        <div class="mat-row">
           <div style="display:flex;align-items:center;gap:8px">
             <i class="fa-solid fa-plus-circle" style="color:var(--vm);font-size:14px;flex-shrink:0"></i>
             <input type="text" class="fi" id="m-otro-nm" placeholder="Otro material..." style="height:38px;font-size:13px">
@@ -694,14 +705,13 @@ canvas.fcanvas{width:100%;height:130px;cursor:crosshair;display:block;touch-acti
   <div class="sc" id="step-5">
     <div class="sc-hdr">
       <div class="sc-num">5</div>
-      <div><div class="sc-title">Pruebas del Servicio</div><div class="sc-subtitle">2 pruebas técnicas por equipo</div></div>
+      <div><div class="sc-title">Pruebas del Servicio</div><div class="sc-subtitle">Registro único para el grupo de equipos</div></div>
     </div>
     <div class="sc-body">
       <p style="font-size:12.5px;color:#6b7587;line-height:1.5;margin-bottom:14px;
         background:#f6f9fc;border:1px solid #dde5ef;border-radius:14px;padding:12px">
         <i class="fa-solid fa-circle-info" style="color:var(--v)"></i>
-        Para cada equipo registrado en el paso 3 debes registrar
-        <strong>2 pruebas técnicas</strong> con nombre, resultado y observaciones.
+        Aunque registres varios seriales, las pruebas se diligencian <strong>una sola vez</strong> para todo el grupo de equipos.
       </p>
       <div id="pruebas-equipo-wrap" style="display:flex;flex-direction:column;gap:0">
         <div style="text-align:center;padding:20px;color:#9aabb9;font-size:13px">
@@ -732,8 +742,8 @@ canvas.fcanvas{width:100%;height:130px;cursor:crosshair;display:block;touch-acti
   <div class="sc-body">
     <p class="photo-v6-note" style="margin-bottom:14px">
       <i class="fa-solid fa-circle-info" style="color:var(--v)"></i>
-      Para cada equipo instalado sube <strong>mínimo 1 foto de evidencia</strong>.
-      Puedes agregar todas las fotos que necesites. Se incluirán en el PDF organizadas por serial.
+      Para cada equipo/serial registrado sube una foto del serial y una foto de dónde quedó instalado el equipo.
+      Las casillas se generan dinámicamente y coinciden con la cantidad exacta de equipos.
     </p>
     <div class="photo-v6-shell">
 
@@ -1117,6 +1127,22 @@ canvas.fcanvas{width:100%;height:130px;cursor:crosshair;display:block;touch-acti
 .final-v6-thumb img{width:100%;height:55px;object-fit:cover;display:block;cursor:pointer}
 .final-v6-thumb span{display:block;font-size:9px;color:var(--gt);padding:4px;text-align:center;line-height:1.2;min-height:24px}
 @media(max-width:640px){.photo-v6-grid,.photo-v6-grid.extra{grid-template-columns:1fr}.photo-v6-general-title,.photo-v6-equipo-title{flex-direction:column}.photo-v6-badge{align-self:flex-start}}
+/* OBSS cambios mantenimiento 2026-06: servicio, pruebas únicas, fotos dinámicas y progreso */
+.svc-opts{flex-wrap:wrap}
+.svc-btn{min-width:130px}
+@media(max-width:520px){.svc-opts{display:grid;grid-template-columns:1fr}.svc-btn{min-width:0}}
+.obss-progress-bar{width:100%;height:8px;background:#e5eaf0;border-radius:999px;overflow:hidden;margin-top:10px}
+.obss-progress-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--v),var(--vm));transition:width .25s ease}
+.obss-test-grid{display:grid;gap:12px}
+.obss-test-row{background:#fff;border:1px solid #dde5ef;border-radius:16px;padding:14px;box-shadow:0 4px 14px rgba(13,43,69,.06)}
+.obss-test-title{font-size:13px;font-weight:800;color:#0d2b45;line-height:1.35;margin-bottom:10px}
+.obss-yesno{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.obss-yesno label{border:1.5px solid #dde1e9;border-radius:11px;padding:10px 12px;font-size:12px;font-weight:800;cursor:pointer;text-align:center;color:#6b7587;background:#fff}
+.obss-yesno input{display:none}
+.obss-yesno label:has(input:checked){border-color:#1a5c46;background:#e4f5ee;color:#1a5c46}
+.obss-yesno label.no:has(input:checked){border-color:#ef4444;background:#fee2e2;color:#ef4444}
+.obss-photo-two-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.obss-photo-two-grid{grid-template-columns:1fr}}
 </style>
 
 <!-- ══════════════════ SCRIPTS ══════════════════ -->
@@ -1128,3 +1154,6 @@ canvas.fcanvas{width:100%;height:130px;cursor:crosshair;display:block;touch-acti
 
 </body>
 </html>
+
+
+
